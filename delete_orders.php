@@ -10,7 +10,20 @@ session_start();
 
 
 // sending query
-mysqli_query($db,"DELETE FROM users_orders WHERE o_id = '".$_GET['order_del']."'"); 
+$order_id = intval($_GET['order_del']);
+if(!empty($_SESSION["adm_id"]))
+{
+mysqli_query($db,"DELETE FROM users_orders WHERE o_id = '".$order_id."'");
+}
+elseif(!empty($_SESSION["user_id"]))
+{
+mysqli_query($db,"DELETE FROM users_orders WHERE o_id = '".$order_id."' AND u_id = '".intval($_SESSION["user_id"])."'");
+}
+else
+{
+header("location:login.php");
+exit;
+}
 header("location:your_orders.php"); 
 
 ?>
